@@ -169,3 +169,17 @@ This is your default route (homepage).
 ✔ This is a fallback route.
 ✔ If the user enters a non-existent/undefined path (like /random or /abc), they are redirected to /.
 🚫 Helps prevent "Page Not Found" (404) errors.
+
+## refreshTasks mechanoi,
+🔍 How ` "RESET_REFRESH" ` works step by step:
+🔁 A component triggers a refresh:
+dispatch({ type: "TRIGGER_REFRESH" });
+This updates state.refreshTasks to true.
+
+📦 This triggers the useEffect:
+The effect watches state.refreshTasks. When it turns true, this block executes.
+🔄 Data is fetched again:
+getData() re-fetches the latest tasks from the server (useful after adding, editing, or deleting a task).
+
+✅ Reset the flag:
+After fetching, dispatch({ type: "RESET_REFRESH" }) sets refreshTasks back to false so the effect doesn’t keep running.

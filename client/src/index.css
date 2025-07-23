@@ -84,5 +84,27 @@ body{
   color: rgb(255, 255, 255);
 }
 
+/*List header*/
+.list-header{
+  display: flex;
+  gap: 400px;
+  width: 100%;
+  border-bottom: rgba(0, 0, 0, 0.05) 1px solid;
+  max-width: 900px;
+
+}
+.button-container{
+  display: flex;
+  align-items: center;
+}
+
+.button-container button{
+  margin: 0px 5px;
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 10px;
+  background-color: transparent;
+}
+
 
 

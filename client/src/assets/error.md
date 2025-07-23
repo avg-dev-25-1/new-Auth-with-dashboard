@@ -84,3 +84,9 @@ pg_host=localhost
 pg_port=5432
 JWT_SECRET=supersecret123
 -->
+
+
+## auto login error
+use all three elements of cookie such as
+  <!-- const [cookies, setCookie, removeCookie] = useCookies(); -->
+  missing any one out the above can cause login to account with refresh but without creds
