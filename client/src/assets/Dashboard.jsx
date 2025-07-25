@@ -4,6 +4,7 @@ import { useCookies } from "react-cookie";
 import ListHeader from "./ListHeader";
 import useTaskContext from "./context/useTaskContext";
 import ListItem from "./ListItem";
+import Modal from "./Modal";
 
 const Dashboard = () => {
   const [cookies] = useCookies(null);
@@ -41,9 +42,17 @@ const Dashboard = () => {
     <div className="app">
       <ListHeader listName="To do list 📝" />
       <p className="user-email">Welcome back {userEmail}</p>
+
       {sortedTasks.map((task) => (
         <ListItem key={task.id} task={task} />
       ))}
+
+      {/* Modal rendered once based on context state */}
+
+      {state.showModal && (
+        <Modal mode={state.modalMode} task={state.currentTask} />
+      )}
+
       <p className="copyright">
         © Creative coding by <i>SPB</i>
       </p>

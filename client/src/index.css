@@ -93,7 +93,7 @@ body{
   max-width: 900px;
 
 }
-.button-container{
+.button-container, .info-container{
   display: flex;
   align-items: center;
 }
@@ -104,6 +104,104 @@ body{
   border-radius: 12px;
   font-size: 10px;
   background-color: transparent;
+}
+
+/*ListItem*/
+.list-item{
+  width: 100%;
+  box-shadow: rgb(0, 0, 0, 0.08) 0 0 0 1px;
+  margin: 10px;
+  background-color: azure;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+.task-title{
+  width: 300px;
+  /* margin-left: 5px; */
+}
+.list-button{
+  margin-top: 10px;
+  margin-right: 15px;
+  margin-bottom: 15px;
+  display: flex;
+  gap: 10px;
+}
+.delete{
+  border: 1px solid rgb(255, 100, 163);
+  border-radius: 5px;
+  color: grey;
+}
+.delete:hover{
+  text-transform: uppercase;
+  background-color: rgb(255, 201, 193);
+  color: crimson;
+  cursor: pointer;
+}
+.edit{
+  border: 1.5px solid rgb(141, 181, 145);
+  color: rgb(150, 150, 145);
+  border-radius: 4px;
+}
+
+.edit:hover{
+  text-transform: uppercase;
+  background-color: rgb(182, 233, 186);
+  cursor: pointer;
+}
+
+/*Modal styling*/
+.overlay{
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  background-color: rgba(0, 0, 0, 0.5);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.modal{
+  position: relative;
+  top: -250px;
+  width: 500px;
+  background-color: rgb(255, 255, 255);
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: rgba(0, 0, 0, 0.05) 0 6px 24px 0, rgba(0, 0, 0, 0.08) 0 0 0 1px;
+}
+.form-title-container{
+  display: flex;
+  justify-content: space-between;
+}
+.form-title-container button{
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+.form-title-container button:active{
+  color: rgb(255, 50, 50);
+  border: 1px solid;
+}
+.modal form{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.modal label{
+  font-size: 13px;
+}
+
+.modal form button{
+  width: 10%;
+  display: block;
+  margin: 20px auto 0 auto;
+}
+
+.modal form button:hover{
+  width: 15%;
+  color: white;
 }
 
 

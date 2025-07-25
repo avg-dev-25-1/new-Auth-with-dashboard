@@ -26,10 +26,6 @@ const ListHeader = ({ listName }) => {
           add new
         </button>
         <button onClick={signOut}>sign out</button>
-
-        {state.showModal && state.modalMode === "create" && (
-          <Modal mode="create" />
-        )}
       </div>
     </div>
   );

@@ -170,7 +170,7 @@ This is your default route (homepage).
 ✔ If the user enters a non-existent/undefined path (like /random or /abc), they are redirected to /.
 🚫 Helps prevent "Page Not Found" (404) errors.
 
-## refreshTasks mechanoi,
+## refreshTasks mechanism
 🔍 How ` "RESET_REFRESH" ` works step by step:
 🔁 A component triggers a refresh:
 dispatch({ type: "TRIGGER_REFRESH" });
@@ -183,3 +183,39 @@ getData() re-fetches the latest tasks from the server (useful after adding, edit
 
 ✅ Reset the flag:
 After fetching, dispatch({ type: "RESET_REFRESH" }) sets refreshTasks back to false so the effect doesn’t keep running.
+
+## Modal in Dashboard and its role in ListItem.jsx & ListHeader.jsx
+✅ How Modal and TaskContext work together across the app:
+User clicks edit on a task inside ListItem.jsx:
+`dispatch({ type: "OPEN_MODAL", payload: { mode: "edit", task } });`
+This updates the TaskContext:
+<!--
+{
+  showModal: true,
+  modalMode: "edit", <-----
+  currentTask: task <-----
+}
+ -->
+In Dashboard.jsx, this triggers rendering of the modal:
+
+`{state.showModal && (
+  <Modal mode={state.modalMode} task={state.currentTask} />
+)}`
+👉 The Modal opens in edit mode, pre-filled with task data.
+👉 On submit or cancel, the modal is closed via:
+
+`dispatch({ type: "CLOSE_MODAL" });`
+
+✅ 6. User clicks "Add New" from the ListHeader.jsx:
+`dispatch({ type: "OPEN_MODAL", payload: { mode: "create" } });`
+This sets:
+<!--
+{
+  showModal: true,
+  modalMode: "create", <-----
+  currentTask: null <-----
+}
+ -->
+Dashboard again renders:
+<Modal mode="create" task={null} />
+Modal opens in create mode with empty fields.
