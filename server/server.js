@@ -19,6 +19,38 @@ const port = 5000;
 app.use(express.json())
 app.use(cors())
 
+// http requests
+
+//update a todo
+app.put('/todos/:id', async(req, res) => {
+  const {id} = req.params;
+  const {userEmail, title, progress, date} = req.body;
+  try {
+    const editTodo = await pool.query(`UPDATE todos SET user_email = $1, title = $2, progress = $3, date = $4 WHERE id = $5`, [userEmail, title, progress, date, id])
+    res.json(editTodo.rows[0])
+  } catch (error) {
+    console.error("Error updating the task:", error);
+    res.status(500).json({error: "Internal Server error"})
+  }
+})
+
+//to delete a todo
+app.delete('/todos/:id', async(req, res) => {
+  const {id} = req.params;
+  try {
+    const deleteTodo = await pool.query(
+      'DELETE FROM todos WHERE id = $1 RETURNING *', [id]
+    );
+    if(deleteTodo.rows.length === 0){
+      return res.status(404).json({error: "Todo not found"})
+    }
+    res.json({message: "Todo deleted successfully", todo: deleteTodo.rows[0]})
+  } catch (error) {
+    console.error("Error deleting a todo:", error.message);
+    res.status(500).json({error: "Internal server error"});
+  }
+})
+
 //fetch todos for user
 app.get('/todos/:userEmail', async(req, res) =>{
   const {userEmail} = req.params;

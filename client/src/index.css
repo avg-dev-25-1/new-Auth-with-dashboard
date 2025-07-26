@@ -115,15 +115,14 @@ body{
   border-radius: 10px;
   display: flex;
   justify-content: space-between;
+  align-items: center; /*prevents varying of edit and delete button sizes with task title content*/
 }
 .task-title{
   width: 300px;
   /* margin-left: 5px; */
 }
 .list-button{
-  margin-top: 10px;
-  margin-right: 15px;
-  margin-bottom: 15px;
+  margin:0 15px 0 0;
   display: flex;
   gap: 10px;
 }
@@ -164,7 +163,7 @@ body{
 }
 .modal{
   position: relative;
-  top: -250px;
+  top: -150px;
   width: 500px;
   background-color: rgb(255, 255, 255);
   padding: 40px;
