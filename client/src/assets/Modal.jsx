@@ -5,6 +5,7 @@ import { useCookies } from "react-cookie";
 import { useForm } from "react-hook-form";
 import React from "react";
 import useTaskContext from "./context/useTaskContext";
+import ProgressBar from "./ProgressBar";
 
 const schema = yup.object().shape({
   title: yup.string().required("Task title is required").max(100),
@@ -21,6 +22,7 @@ const Modal = ({ task, mode }) => {
     register,
     handleSubmit,
     setValue,
+    watch,
     formState: { errors },
   } = useForm({
     resolver: yupResolver(schema),
@@ -29,6 +31,8 @@ const Modal = ({ task, mode }) => {
       progress: 50,
     },
   });
+
+  const liveProgress = watch("progress") || 50; //to observe the live changes in progress
 
   //Pre fill form in edit mode
   React.useEffect(() => {
@@ -65,25 +69,28 @@ const Modal = ({ task, mode }) => {
   };
 
   return (
-    <div className="overlay">
-      <div className="modal">
-        <div className="form-title-container">
-          <h3>Let's {mode} your task</h3>
-          <button onClick={() => dispatch({ type: "CLOSE_MODAL" })}>X</button>
-        </div>
+    <>
+      <div className="overlay">
+        <div className="modal">
+          <div className="form-title-container">
+            <h3>Let's {mode} your task</h3>
+            <button onClick={() => dispatch({ type: "CLOSE_MODAL" })}>X</button>
+          </div>
 
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <input {...register("title")} placeholder="Type your task here" />
-          {errors.progress && <p>{errors.title.message}</p>}
-          <label htmlFor="range">Select progress</label>
-          <input type="range" min="0" max="100" />
-          <button type="submit" className={mode}>
-            {mode}
-          </button>{" "}
-          {/*value refers to the label of the button. Instead of submit it is kept "create" if create mode or "edit" if were to edit mode*/}
-        </form>
+          <form onSubmit={handleSubmit(onSubmit)}>
+            <input {...register("title")} placeholder="Type your task here" />
+            {errors.progress && <p>{errors.title.message}</p>}
+            <label htmlFor="range">Select progress</label>
+            <input {...register("progress")} type="range" min="0" max="100" />
+            <button type="submit" className={mode}>
+              {mode}
+            </button>{" "}
+            {/*value refers to the label of the button. Instead of submit it is kept "create" if create mode or "edit" if were to edit mode*/}
+          </form>
+        </div>
       </div>
-    </div>
+      <ProgressBar liveProgress={liveProgress} />
+    </>
   );
 };
 

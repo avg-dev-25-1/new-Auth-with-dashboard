@@ -1,6 +1,7 @@
 import axios from "axios";
 import useTaskContext from "./context/useTaskContext";
-import Modal from "./Modal";
+import TickIcon from "./TickIcon";
+import ProgressBar from "./ProgressBar";
 
 const ListItem = ({ task }) => {
   const { state, dispatch } = useTaskContext();
@@ -21,7 +22,12 @@ const ListItem = ({ task }) => {
   return (
     <div className="list-item">
       <div className="info-container">
-        <p className="task-title">{task.title}</p>
+        <TickIcon />
+        <p className={`task-title ${task.progress === 100 ? "completed" : ""}`}>
+          {task.title}
+        </p>{" "}
+        {/*conditional styling*/}
+        <ProgressBar progress={task.progress} />
       </div>
 
       <div className="list-button">
