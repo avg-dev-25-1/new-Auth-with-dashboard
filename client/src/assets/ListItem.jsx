@@ -1,19 +1,38 @@
 import axios from "axios";
 import useTaskContext from "./context/useTaskContext";
-import TickIcon from "./TickIcon";
 import ProgressBar from "./ProgressBar";
+import { useEffect, useState } from "react";
 
 const ListItem = ({ task }) => {
   const { state, dispatch } = useTaskContext();
+  const [progress, setProgress] = useState(task.progress);
+  useEffect(() => {
+    setProgress(task.progress);
+  }, [task.progress]);
 
-  const deleteTask = async () => {
+  //handleCheckbox without deletion
+  const handleCheckbox = async (e) => {
+    const newProgress = e.target.checked ? 100 : 0;
+    setProgress(newProgress);
+
+    try {
+      await axios.put(`http://localhost:5000/todos/${task.id}`, {
+        ...task,
+        progress: newProgress,
+      });
+    } catch (error) {
+      console.error("Failed to update the task progress:", error);
+    }
+  };
+  const deleteTask = async (e) => {
+    e.preventDefault();
     try {
       const response = await axios.delete(
         `http://localhost:5000/todos/${task.id}`
       );
       if (response.status === 200) {
         console.log(`Task with ${task.id} deleted successfully`);
-        window.location.reload();
+        dispatch({ type: "TRIGGER_REFRESH" }); //refresh task list
       }
     } catch (error) {
       console.error("Error deleting the task:", error);
@@ -22,12 +41,18 @@ const ListItem = ({ task }) => {
   return (
     <div className="list-item">
       <div className="info-container">
-        <TickIcon />
-        <p className={`task-title ${task.progress === 100 ? "completed" : ""}`}>
+        <input
+          type="checkbox"
+          className="task-checkbox"
+          checked={progress === 100}
+          onChange={handleCheckbox}
+          aria-label="Toggle task completion"
+        />
+        <p className={`task-title ${progress === 100 ? "completed" : ""}`}>
           {task.title}
         </p>{" "}
         {/*conditional styling*/}
-        <ProgressBar progress={task.progress} />
+        <ProgressBar progress={progress} />
       </div>
 
       <div className="list-button">
@@ -39,7 +64,7 @@ const ListItem = ({ task }) => {
         >
           edit
         </button>
-        <button className="delete" onClick={deleteTask}>
+        <button className="delete" onClick={(e) => deleteTask(e)}>
           delete
         </button>
       </div>

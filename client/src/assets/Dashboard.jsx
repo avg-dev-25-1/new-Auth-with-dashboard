@@ -43,9 +43,18 @@ const Dashboard = () => {
       <ListHeader listName="To do list 📝" />
       <p className="user-email">Welcome back {userEmail}</p>
 
-      {sortedTasks.map((task) => (
-        <ListItem key={task.id} task={task} />
-      ))}
+      {sortedTasks
+        .filter(
+          //filter says render the tasks if and only if the tasks are real
+          (task) =>
+            task.id &&
+            task.user_email &&
+            typeof task.title === "string" &&
+            task.title.trim() !== ""
+        )
+        .map((task) => (
+          <ListItem key={task.id} task={task} />
+        ))}
 
       {/* Modal rendered once based on context state */}
 

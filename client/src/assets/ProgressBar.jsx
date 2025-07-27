@@ -1,4 +1,4 @@
-const ProgressBar = ({ progress, liveProgress }) => {
+const ProgressBar = ({ progress }) => {
   // console.log("Progress value:", liveProgress); {this log is to see the live progress when the progress bar is dragged}
   return (
     <div className="progress-bar-container">

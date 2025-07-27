@@ -89,7 +89,6 @@ const Modal = ({ task, mode }) => {
           </form>
         </div>
       </div>
-      <ProgressBar liveProgress={liveProgress} />
     </>
   );
 };

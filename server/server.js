@@ -26,8 +26,8 @@ app.put('/todos/:id', async(req, res) => {
   const {id} = req.params;
   const {userEmail, title, progress, date} = req.body;
   try {
-    const editTodo = await pool.query(`UPDATE todos SET user_email = $1, title = $2, progress = $3, date = $4 WHERE id = $5`, [userEmail, title, progress, date, id])
-    res.json(editTodo.rows[0])
+    const editTodo = await pool.query(`UPDATE todos SET user_email = $1, title = $2, progress = $3, date = $4 WHERE id = $5 RETURNING *`, [userEmail, title, progress, date, id])
+    res.status(200).json(editTodo.rows[0])
   } catch (error) {
     console.error("Error updating the task:", error);
     res.status(500).json({error: "Internal Server error"})
@@ -55,7 +55,7 @@ app.delete('/todos/:id', async(req, res) => {
 app.get('/todos/:userEmail', async(req, res) =>{
   const {userEmail} = req.params;
   try {
-    const todos = await pool.query('SELECT * FROM todos WHERE user_email = $1', [userEmail])
+    const todos = await pool.query('SELECT * FROM todos WHERE user_email = $1 ORDER BY date DESC', [userEmail])
     res.json(todos.rows)
   } catch (error) {
     console.error("Error fetching the todos:", error);
@@ -66,6 +66,22 @@ app.get('/todos/:userEmail', async(req, res) =>{
 //create a new todo
 app.post('/todos', async(req, res) => {
   const {userEmail, title, progress, date} = req.body;
+
+  //basic validation
+  const progressNum = Number(progress); // safely convert to number
+  const titleTrimmed = title?.trim();
+
+  if (
+    !userEmail ||
+    !titleTrimmed ||
+    isNaN(progressNum) ||
+    progressNum < 0 ||
+    progressNum > 100 ||
+    !date
+  ) {
+    return res.status(400).json({ error: "Missing or invalid fields" });
+  }
+
   const id = uuid()
   try {
     const newTodo = await pool.query(`INSERT INTO todos(id, user_email, title, progress, date) VALUES ($1, $2, $3, $4, $5) RETURNING *`, [id, userEmail, title, progress, date]);
